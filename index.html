@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⬡ OMEGA AI NETWORK — Fleet Command Index</title>
+<style>
+:root{
+  --bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#30363d;
+  --gold:#f0b429;--blue:#58a6ff;--green:#3fb950;--red:#f85149;
+  --txt:#c9d1d9;--dim:#8b949e;--bright:#f0f6fc;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 24px 48px}
+header{border-bottom:2px solid var(--gold);padding-bottom:24px;margin-bottom:32px;position:relative}
+.logo{font-size:30px;font-weight:700;color:var(--gold);letter-spacing:3px}
+.logo span{color:var(--blue)}
+.tagline{color:var(--dim);font-size:13px;margin-top:6px;letter-spacing:.5px}
+.badge{display:inline-block;background:var(--panel);border:1px solid var(--green);color:var(--green);border-radius:12px;padding:2px 12px;font-size:11px;margin-left:10px;vertical-align:middle;letter-spacing:1px}
+.clock{text-align:right}
+.clock .t{font-size:22px;color:var(--gold);font-variant-numeric:tabular-numeric:tabular-nums}
+.clock .d{font-size:11px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:36px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;transition:border-color .2s}
+.stat:hover{border-color:var(--gold)}
+.stat .n{font-size:26px;font-weight:700;color:var(--gold)}
+.stat .l{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+h2{color:var(--gold);font-size:14px;letter-spacing:2.5px;text-transform:uppercase;margin:34px 0 16px;border-left:3px solid var(--gold);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s,border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(240,180,41,.08)}
+.card .icon{font-size:30px;margin-bottom:10px}
+.card h3{font-size:16px;color:var(--bright);margin-bottom:6px;letter-spacing:.5px}
+.card h3 small{color:var(--dim);font-weight:400;font-size:11px;display:block;margin-top:2px;letter-spacing:1px;text-transform:uppercase}
+.card p{font-size:12.5px;color:var(--dim);margin-bottom:14px;flex:1}
+.meter{display:flex;gap:4px;margin-bottom:14px}
+.meter i{height:4px;flex:1;border-radius:2px;background:var(--border)}
+.meter i.on{background:var(--green)}
+.meta{display:flex;gap:14px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.meta b{color:var(--blue);font-weight:600}
+.enter{margin-top:14px;font-size:12px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.sub{display:block;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--txt);text-decoration:none;transition:border-color .15s}
+.sub:hover{border-color:var(--blue);text-decoration:none}
+.sub b{color:var(--blue);display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+td,th{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+td a{color:var(--blue)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--dim);font-size:11px;text-align:center;letter-spacing:.5px}
+.mono{font-family:Consolas,'Courier New',monospace}
+@media(max-width:640px){
+  .clock{float:none;text-align:left;margin-top:12px}
+  .logo{font-size:24px}
+  .grid{grid-template-columns:1fr}
+  .wrap{padding:20px 14px 40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+    <div>
+      <div class="logo">⬡ OMEGA <span>AI NETWORK</span><span class="badge">● FLEET ONLINE</span></div>
+      <div class="tagline">Unified command index · NelloGem Knowledge Infrastructure · dark executive console</div>
+    </div>
+    <div class="clock"><div class="t" id="clk">--:--:--</div><div class="d" id="dat"></div></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">4</div><div class="l">Modules Online</div></div>
+  <div class="stat"><div class="n">142</div><div class="l">Cyber Topics</div></div>
+  <div class="stat"><div class="n">8.1x</div><div class="l">Avg Compress Ratio</div></div>
+  <div class="stat"><div class="n">41</div><div class="l">Verified Claims</div></div>
+  <div class="stat"><div class="n">~505KB</div><div class="l">Bench Data</div></div>
+</div>
+
+<h2>◈ Command Modules</h2>
+<div class="grid">
+
+  <a class="card" href="ai_network/ai_network/index.html">
+    <div class="icon">⚖️</div>
+    <h3>AI Network<small>ProofLedger Dashboard</small></h3>
+    <p>Verification-weighted knowledge engine — claims scored by multi-agent verifiers across 8 domains with proof-score leaderboards.</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="meta"><span><b>41</b> claims</span><span><b>9</b> verifiers</span><span><b>8</b> domains</span></div>
+    <div class="enter">Open Dashboard →</div>
+  </a>
+
+  <a class="card" href="compress_lab/index.html">
+    <div class="icon">🗜️</div>
+    <h3>Compress Lab<small>Benchmark Engine</small></h3>
+    <p>Limitless compression benchmarking — zlib, bz2, lzma, RLE, entropy analysis and auto-select across test corpora.</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="meta"><span><b>6</b> test files</span><span><b>505,579</b> bytes</span><span><b>8.1x</b> avg ratio</span></div>
+    <div class="enter">Open Report →</div>
+  </a>
+
+  <a class="card" href="cyber_knowledge/index.html">
+    <div class="icon">🛡️</div>
+    <h3>Cyber Knowledge<small>Master KB</small></h3>
+    <p>142-topic cybersecurity knowledge base spanning hacker classifications, disciplines, attack vectors, OS, tools and networking.</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="meta"><span><b>142</b> topics</span><span><b>8</b> sections</span><span><b>64</b> levels</span></div>
+    <div class="enter">Open Knowledge Base →</div>
+  </a>
+
+  <a class="card" href="design/index.html">
+    <div class="icon">⬡</div>
+    <h3>Design<small>Command Deck</small></h3>
+    <p>Operations console and design system — Prime Index, command deck, vault sync status and the visual doctrine for this fleet.</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="meta"><span><b>47</b> library docs</span><span><b>8/8</b> knowledge maps</span><span><b>15m</b> vault sync</span></div>
+    <div class="enter">Open Command Deck →</div>
+  </a>
+
+</div>
+
+<h2>◈ Quick Access</h2>
+<div class="subgrid">
+  <a class="sub" href="design/prime_index.html"><b>Prime Index</b>Design system entry</a>
+  <a class="sub" href="design/command-deck.html"><b>Command Deck</b>Operations console</a>
+  <a class="sub" href="compress_lab/REPORT.html"><b>Lab Report</b>Full benchmark HTML</a>
+  <a class="sub" href="compress_lab/engine.py"><b>engine.py</b>Compression engine source</a>
+  <a class="sub" href="ai_network/ai_network/PROOFLEDGER_DASHBOARD.html"><b>ProofLedger</b>Standalone dashboard</a>
+  <a class="sub" href="cyber_knowledge/CYBER_KNOWLEDGE.html"><b>Cyber KB</b>Standalone build</a>
+  <a class="sub" href="MASTER_SYSTEM.md"><b>MASTER_SYSTEM.md</b>Fleet architecture doc</a>
+  <a class="sub" href="BLUEPRINT.md"><b>BLUEPRINT.md</b>Agent doctrine</a>
+</div>
+
+<h2>◈ Module Files</h2>
+<table>
+  <tr><th>Module</th><th>Path</th><th>Entry Point</th><th>Status</th></tr>
+  <tr><td>AI Network</td><td class="mono">ai_network/</td><td><a href="ai_network/ai_network/index.html">index.html</a></td><td style="color:var(--green)">● online</td></tr>
+  <tr><td>Compress Lab</td><td class="mono">compress_lab/</td><td><a href="compress_lab/index.html">index.html</a></td><td style="color:var(--green)">● online</td></tr>
+  <tr><td>Cyber Knowledge</td><td class="mono">cyber_knowledge/</td><td><a href="cyber_knowledge/index.html">index.html</a></td><td style="color:var(--green)">● online</td></tr>
+  <tr><td>Design</td><td class="mono">design/</td><td><a href="design/index.html">index.html</a></td><td style="color:var(--green)">● online</td></tr>
+</table>
+
+<footer>
+  OMEGA AI NETWORK · NelloGem Knowledge Infrastructure · Unified hub generated 2026-12-08 · <span class="mono">auto-sync 15min</span>
+</footer>
+</div>
+<script>
+function tick(){
+  const n=new Date();
+  document.getElementById('clk').textContent=n.toLocaleTimeString('en-GB');
+  document.getElementById('dat').textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
