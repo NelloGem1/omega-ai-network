@@ -29,7 +29,7 @@ s ↦ 1 - conj(s) with the vertical line Re(s) = 1/2.
 
 These are useful checks on the geometry of the symmetry, but they do
 not prove the xi/zeta functional equation and do not prove RH.
--//
+-/
 
 /-- Over the rationals, the only fixed point of s ↦ 1 - s is 1/2. -/
 theorem center_of_symmetry (s : ℚ) (h : s = 1 - s) : s = 1 / 2 := by
