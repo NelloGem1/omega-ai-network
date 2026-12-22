@@ -1,4 +1,4 @@
-# 🧪 Nello Gem's Experiment Vault (PRIVATE)
+# 🧪 Nello Gem's Experiment Vault
 
 Everything we built together — Nov 2026.
 
