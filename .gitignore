@@ -3,3 +3,9 @@
 *.pth
 *.bin
 *.ckpt
+__pycache__/
+*.py[cod]
+.venv/
+downloads_archive/*.enc
+.env
+downloads_archive/
